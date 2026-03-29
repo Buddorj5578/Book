@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Шүлгийн Ном</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: 'Georgia', serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #1a1a2e, #0f0f1a);
+  color:white;
+  overflow:hidden;
+}
+
+/* Background effect */
+body::before{
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background:url("https://i.imgur.com/8YqGkQp.png");
+  opacity:0.05;
+  animation:fog 60s linear infinite;
+}
+
+@keyframes fog{
+  from{transform:translate(0,0);}
+  to{transform:translate(-500px,-500px);}
+}
+
+/* BOOK */
+.book{
+  width:1100px;
+  max-width:95%;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.top{
+  padding:20px;
+  text-align:center;
+  font-size:30px;
+  letter-spacing:3px;
+  background:linear-gradient(90deg,#ff6ec4,#7873f5);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* PAGE */
+.page{
+  display:none;
+  padding:50px;
+  min-height:650px;
+  animation:fade 0.5s ease;
+}
+
+.page.active{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.box{
+  background:rgba(255,255,255,0.06);
+  border-radius:20px;
+  padding:30px;
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+  font-size:24px;
+  color:#ffb3ec;
+}
+
+.poem{
+  text-align:center;
+  line-height:2;
+  font-size:18px;
+  white-space:pre-line;
+}
+
+/* COVER */
+.cover{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  height:100%;
+}
+
+.cover h1{
+  font-size:42px;
+  margin-bottom:20px;
+  background:linear-gradient(90deg,#ff6ec4,#7873f5);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.cover p{
+  text-align:center;
+  line-height:2;
+}
+
+/* BUTTONS */
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,#ff6ec4,#7873f5);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+button:disabled{
+  opacity:0.4;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:800px){
+  .page.active{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+<div class="top">✨ Сэтгэлийн Дэвтэр ✨</div>
+
+<!-- PAGES -->
+<div id="pages">
+
+<!-- 1 -->
+<div class="page active">
+<div class="box cover">
+<h1>ШҮЛГИЙН НОМ</h1>
+<p>Зүрхнээс ургасан үгс<br>Шөнө бүр бичигдсэн мөрүүд</p>
+</div>
+<div class="box">
+<h2>Өмнөх үг</h2>
+<div class="poem">
+Энэ ном бол
+үгс биш,
+сэтгэлийн дуу.
+
+Хуудас бүр нь
+чи өөрийгөө
+олж харах толь.
+</div>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="page">
+<div class="box">
+<h2>Чи</h2>
+<div class="poem">
+Чи инээхэд
+ертөнц гэрэлтдэг
+
+Чи явахад
+чимээгүй болдог
+
+Чи миний
+хамгийн том
+санаашрал
+</div>
+</div>
+<div class="box">
+<h2>Шөнө</h2>
+<div class="poem">
+Шөнө надтай ярьдаг
+чи л дутаж байдаг
+
+Сар намайг хардаг
+чи л ойлгодоггүй
+</div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="page">
+<div class="box">
+<h2>Бороо</h2>
+<div class="poem">
+Бороо ороход
+би чамайг санадаг
+
+Бодол бүр минь
+дусал шиг унадаг
+</div>
+</div>
+<div class="box">
+<h2>Дурсамж</h2>
+<div class="poem">
+Дурсамж гэдэг
+устдаггүй зураг
+
+Зүрхэнд хадгалагдсан
+нууц кино
+</div>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="page">
+<div class="box">
+<h2>Ганцаардал</h2>
+<div class="poem">
+Ганцаараа байх
+аймшиг биш
+
+Өөрийгөө олох
+хамгийн том боломж
+</div>
+</div>
+<div class="box">
+<h2>Зүрх</h2>
+<div class="poem">
+Зүрх гэдэг
+эвдэрдэггүй зүйл биш
+
+Гэхдээ
+дахин хайрлаж чаддаг
+хамгийн хүчтэй зүйл
+</div>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="page">
+<div class="box">
+<h2>Мөрөөдөл</h2>
+<div class="poem">
+Мөрөөдөл
+унтахдаа биш
+
+Сэрүүндээ
+амьдардаг зүйл
+</div>
+</div>
+<div class="box">
+<h2>Итгэл</h2>
+<div class="poem">
+Итгэл бол
+харагддаггүй
+
+Гэхдээ
+амьдрал өөрчилдөг
+</div>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="page">
+<div class="box">
+<h2>Хайр</h2>
+<div class="poem">
+Хайр гэдэг
+өгөх зүйл
+
+Авах гэж биш
+мэдрэх гэж төрсөн
+</div>
+</div>
+<div class="box">
+<h2>Чимээгүй</h2>
+<div class="poem">
+Чимээгүй байхад
+хамгийн их үг
+төрдөг
+</div>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="page">
+<div class="box">
+<h2>Цаг</h2>
+<div class="poem">
+Цаг өнгөрдөггүй
+
+Харин
+бид л явдаг
+</div>
+</div>
+<div class="box">
+<h2>Амьдрал</h2>
+<div class="poem">
+Амьдрал гэдэг
+сорилт биш
+
+Суралцах зам
+</div>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="page">
+<div class="box">
+<h2>Сэтгэл</h2>
+<div class="poem">
+Сэтгэл гэдэг
+харагддаггүй
+
+Гэхдээ
+хамгийн хүчтэй зүйл
+</div>
+</div>
+<div class="box">
+<h2>Найз</h2>
+<div class="poem">
+Жинхэнэ найз
+олон байдаггүй
+
+Гэхдээ
+нэг байхад хангалттай
+</div>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="page">
+<div class="box">
+<h2>Ирээдүй</h2>
+<div class="poem">
+Ирээдүй
+аймшигтай биш
+
+Бэлтгэлгүй хүн л
+айдаг
+</div>
+</div>
+<div class="box">
+<h2>Өнгөрсөн</h2>
+<div class="poem">
+Өнгөрснийг
+бүү барь
+
+Урагшаа алх
+</div>
+</div>
+</div>
+
+<!-- 10 -->
+<div class="page">
+<div class="box">
+<h2>Төгсгөл</h2>
+<div class="poem">
+Төгсгөл гэж
+байдаггүй
+
+Шинэ эхлэл
+л байдаг
+</div>
+</div>
+<div class="box cover">
+<h1>✨ БАЯРЛАЛАА ✨</h1>
+<p>Чи энэ номыг уншсан бол<br>чи аль хэдийн өөрчлөгдсөн</p>
+</div>
+</div>
+
+</div>
+
+<div class="controls">
+<button id="prev">←</button>
+<button id="next">→</button>
+</div>
+
+</div>
+
+<script>
+const pages = document.querySelectorAll(".page");
+let current = 0;
+
+function show(i){
+  pages.forEach(p=>p.classList.remove("active"));
+  pages[i].classList.add("active");
+
+  document.getElementById("prev").disabled = i===0;
+  document.getElementById("next").disabled = i===pages.length-1;
+}
+
+document.getElementById("next").onclick=()=>{
+  if(current<pages.length-1){
+    current++;
+    show(current);
+  }
+};
+
+document.getElementById("prev").onclick=()=>{
+  if(current>0){
+    current--;
+    show(current);
+  }
+};
+
+show(current);
+</script>
+
+</body>
+</html>
